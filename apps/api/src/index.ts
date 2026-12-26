@@ -22,7 +22,7 @@ app.use(
   }),
 );
 app.use(express.json());
-app.use(cookieParser());
+app.use(cookieParser() as unknown as express.RequestHandler);
 
 app.get("/", (_req, res) => {
   res.json({ name: "cashflow-api", ok: true });

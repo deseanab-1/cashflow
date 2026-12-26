@@ -6,7 +6,9 @@ const prisma = new PrismaClient();
 
 interface AccountReq {
   name: string,
-  type: string
+  type: string,
+  currency?: string,
+  country?: string
 }
 
 interface AccountParams {
@@ -37,7 +39,7 @@ export const create: RequestHandler = async (req, res) => {
     return res.status(401).json({message: 'User auth failed'});
   }
 
-  const { name, type }: AccountReq = req.body;
+  const { name, type, currency = "USD", country = "United States" }: AccountReq = req.body;
 
   if (!name ) {
     console.error('Missing name');
@@ -53,6 +55,8 @@ export const create: RequestHandler = async (req, res) => {
     data: {
       name,
       type,
+      currency,
+      country,
       user: { connect: {id: user.id }},
     }
   })

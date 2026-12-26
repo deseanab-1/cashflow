@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { notImplemented } from "./_notImplemented.js";
+import { authenticate } from "../middleware/auth";
+import { create, deleteTransaction, list, update } from "../controllers/transaction";
 export const transactionsRouter = Router();
-transactionsRouter.get("/", notImplemented("transactions.list"));
-transactionsRouter.post("/", notImplemented("transactions.create"));
-transactionsRouter.put("/:id", notImplemented("transactions.update"));
-transactionsRouter.delete("/:id", notImplemented("transactions.delete"));
+transactionsRouter.get("/", authenticate, list);
+transactionsRouter.post("/", authenticate, create);
+transactionsRouter.put("/:id", authenticate, update);
+transactionsRouter.delete("/:id", authenticate, deleteTransaction);

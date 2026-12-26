@@ -1,15 +1,17 @@
-import { useAuth0 } from "@auth0/auth0-react";
 import { Navigate, Outlet } from "react-router-dom";
-import { Spin } from 'antd';
+import { Spin } from "antd";
+import { useAuth } from "../../context/AuthContext";
 
 export default function ProtectedRoute() {
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading } = useAuth();
 
-  // Show a loading spinner while Auth0 checks the session
   if (isLoading) {
-    return <Spin/>
+    return (
+      <div className="flex justify-center py-12">
+        <Spin />
+      </div>
+    );
   }
 
-  // If authenticated, render the child routes; otherwise, redirect to login
   return isAuthenticated ? <Outlet /> : <Navigate to="/" replace />;
 }

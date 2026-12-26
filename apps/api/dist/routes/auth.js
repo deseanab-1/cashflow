@@ -1,7 +1,9 @@
 import { Router } from "express";
-import { notImplemented } from "./_notImplemented.js";
+import { forgotPassword, login, logout, refresh, register, resetPassword } from "../controllers/auth";
 export const authRouter = Router();
-authRouter.post("/register", notImplemented("auth.register"));
-authRouter.post("/login", notImplemented("auth.login"));
-authRouter.post("/refresh", notImplemented("auth.refresh"));
-authRouter.post("/logout", notImplemented("auth.logout"));
+authRouter.post("/register", register);
+authRouter.post("/login", login);
+authRouter.post("/refresh", refresh);
+authRouter.post("/logout", logout);
+authRouter.post("/forgot-password", forgotPassword);
+authRouter.post("/reset-password", resetPassword);

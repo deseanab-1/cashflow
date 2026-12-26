@@ -1,7 +1,6 @@
-import { NavLink, Outlet, useLocation, Navigate } from "react-router-dom";
-import { useAuth0 } from "@auth0/auth0-react";
+import { NavLink, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
 import { Spin } from "antd";
-
+import { useAuth } from "../context/AuthContext";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
@@ -10,15 +9,25 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   ].join(" ");
 
 export function AppShell() {
-  const { logout, isAuthenticated, isLoading } = useAuth0();
+  const { logout, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const publicPaths = ["/", "/register"];
+  const publicPaths = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
   const isPublicPath = publicPaths.includes(location.pathname);
 
   if (isLoading) {
-    return <Spin/>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+        <Spin />
+      </div>
+    );
   }
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/", { replace: true });
+  };
 
   return (
     <div className="min-h-full bg-gray-100 text-slate-800">
@@ -33,7 +42,8 @@ export function AppShell() {
                 <NavLink to="/budgets" className={navLinkClass}>Budgets</NavLink>
                 <NavLink to="/settings" className={navLinkClass}>Settings</NavLink>
                 <button
-                  onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
+                  type="button"
+                  onClick={handleLogout}
                   className="rounded-md px-3 py-2 text-sm transition text-slate-300 hover:bg-white/5 cursor-pointer"
                 >
                   Logout

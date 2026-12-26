@@ -6,6 +6,8 @@ const prisma = new PrismaClient();
 interface Budget {
   userId: string,
   categoryId: string,
+  name?: string,
+  frequency?: string,
   month: string,
   limitCents: number
 }
@@ -33,7 +35,7 @@ export const create: RequestHandler = async (req, res) => {
     return res.status(401).json({message: 'User auth failed'});
   }
 
-  const { month, limitCents, categoryId }: Budget = req.body;
+  const { month, limitCents, categoryId, name = "Monthly Budget", frequency = "monthly" }: Budget = req.body;
 
   if (!month) {
     console.error('Missing month');
@@ -61,6 +63,8 @@ export const create: RequestHandler = async (req, res) => {
       data: {
         userId: user?.id,
         categoryId,
+        name,
+        frequency,
         month,
         limitCents
       }

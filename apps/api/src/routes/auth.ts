@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { login, logout, register, refresh } from "../controllers/auth";
+import { forgotPassword, login, logout, refresh, register, resetPassword } from "../controllers/auth";
 
 export const authRouter = Router();
 
@@ -7,4 +7,6 @@ authRouter.post("/register", register);
 authRouter.post("/login", login);
 authRouter.post("/refresh", refresh);
 authRouter.post("/logout", logout);
+authRouter.post("/forgot-password", forgotPassword);
+authRouter.post("/reset-password", resetPassword);
 

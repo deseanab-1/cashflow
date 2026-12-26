@@ -43,6 +43,7 @@ export const create: RequestHandler = async (req, res): Promise<void> => {
   if (categoryExists) {
     console.error(`Category with user ${user.id} & name ${name} already exists. Try udpating`)
     res.status(400).json({message: "Category creation failed"})
+    return
   }
 
   const category = await prisma.category.create({
